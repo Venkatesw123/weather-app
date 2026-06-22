@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>WEATHER APP 🌧️</h1>
+
+    <form method="POST">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter City"
+                required>
+        </div>
+
+        <button type="submit">GET WEATHER</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+
+    <div class="weather-box">
+
+        <h2>Weather in {{ weather.city }}</h2>
+        <h4>{{ weather.country }}</h4>
+
+        <div class="date-time">
+            <h4 id="date"></h4>
+            <h4 id="time"></h4>
+        </div>
+
+        <img
+            src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+            alt="Weather Icon"
+            class="weather-icon-img">
+
+        <div class="weather-info">
+
+            <div class="info">
+                <i class="fa-solid fa-temperature-high"></i>
+                <div>
+                    <h3>{{ weather.temperature }}°C</h3>
+                    <p>Temperature</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-temperature-half"></i>
+                <div>
+                    <h3>{{ weather.feels_like }}°C</h3>
+                    <p>Feels Like</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-cloud"></i>
+                <div>
+                    <h3>{{ weather.description }}</h3>
+                    <p>Condition</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-droplet"></i>
+                <div>
+                    <h3>{{ weather.humidity }}%</h3>
+                    <p>Humidity</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-wind"></i>
+                <div>
+                    <h3>{{ weather.wind_speed }} m/s</h3>
+                    <p>Wind Speed</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-gauge"></i>
+                <div>
+                    <h3>{{ weather.pressure }} hPa</h3>
+                    <p>Pressure</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-eye"></i>
+                <div>
+                    <h3>{{ weather.visibility }} km</h3>
+                    <p>Visibility</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-sun"></i>
+                <div>
+                    <h3>{{ weather.sunrise }}</h3>
+                    <p>Sunrise</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-moon"></i>
+                <div>
+                    <h3>{{ weather.sunset }}</h3>
+                    <p>Sunset</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+function updateDateTime() {
+    const now = new Date();
+
+    const dateElement = document.getElementById("date");
+    const timeElement = document.getElementById("time");
+
+    if (dateElement && timeElement) {
+        dateElement.innerHTML = now.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+        timeElement.innerHTML = now.toLocaleTimeString();
+    }
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+</script>
+
+</body>
+</html>
